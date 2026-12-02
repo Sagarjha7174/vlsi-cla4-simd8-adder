@@ -1,0 +1,31 @@
+* power: clock runs 6 cycles (T=1 ns), then stops LOW at 6 ns; inputs constant (V5 best standby check)
+.include "../../common.cir"
+.include "../../cells.cir"
+.include "../../pg4.cir"
+.include "../../carry4.cir"
+.include "../../sum4.cir"
+.include "../../cla4.cir"
+.include "../../cla4_reg.cir"
+Va0_in a0_in 0 PWL(0.0000n 1.8)
+Va1_in a1_in 0 PWL(0.0000n 0.0)
+Va2_in a2_in 0 PWL(0.0000n 0.0)
+Va3_in a3_in 0 PWL(0.0000n 1.8)
+Vb0_in b0_in 0 PWL(0.0000n 1.8)
+Vb1_in b1_in 0 PWL(0.0000n 0.0)
+Vb2_in b2_in 0 PWL(0.0000n 0.0)
+Vb3_in b3_in 0 PWL(0.0000n 1.8)
+Vc0_in c0_in 0 PWL(0.0000n 1.8)
+VCLK clk 0 PULSE(0 1.8 0.5n 50p 50p 0.45n 1n 6)
+XDUT a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk sum0 sum1 sum2 sum3 cout CLA4_REG
+.options method=gear
+.control
+tran 1p 200.5000n
+let pvdd = -1.8*i(vdd)
+let pclk = -v(clk)*i(vclk)
+let pin = -v(a0_in)*i(va0_in) + -v(a1_in)*i(va1_in) + -v(a2_in)*i(va2_in) + -v(a3_in)*i(va3_in) + -v(b0_in)*i(vb0_in) + -v(b1_in)*i(vb1_in) + -v(b2_in)*i(vb2_in) + -v(b3_in)*i(vb3_in) + -v(c0_in)*i(vc0_in)
+meas tran PSHORT AVG pvdd FROM=7n TO=17n
+meas tran PLONG AVG pvdd FROM=150n TO=200n
+meas tran PRUN AVG pvdd FROM=1.5n TO=5.5n
+echo RESULT stop $&PRUN $&PSHORT $&PLONG
+.endc
+.end

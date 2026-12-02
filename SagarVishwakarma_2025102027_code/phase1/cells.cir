@@ -1,0 +1,7 @@
+.include "gates/nor2.cir"
+.include "gates/nand2.cir"
+.include "gates/aoi22.cir"
+.include "gates/aoi21.cir"
+.include "gates/oai21.cir"
+.include "gates/dff.cir"
+.include "gates/inverter.cir"

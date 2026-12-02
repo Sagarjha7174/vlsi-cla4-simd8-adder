@@ -1,0 +1,19 @@
+
+.subckt PG4 a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b p0 p1 p2 p3 p0b p1b p2b p3b g0 g1 g2 g3 g2b
+
+XXOR0   a0    b0    a0b   b0b    p0    AOI22
+XXNOR0  a0    b0b   a0b   b0     p0b   AOI22
+XGEN0   a0b   b0b                g0    NOR2
+XXOR1   a1    b1    a1b   b1b    p1    AOI22
+XXNOR1  a1    b1b   a1b   b1     p1b   AOI22
+XGEN1   a1b   b1b                g1    NOR2
+XXOR2   a2    b2    a2b   b2b    p2    AOI22
+XXNOR2  a2    b2b   a2b   b2     p2b   AOI22
+XGEN2   a2b   b2b                g2    NOR2
+XXOR3   a3    b3    a3b   b3b    p3    AOI22
+XXNOR3  a3    b3b   a3b   b3     p3b   AOI22
+XGEN3   a3b   b3b                g3    NOR2
+XGEN2B  a2    b2                 g2b   NAND2
+
+
+.ends PG4

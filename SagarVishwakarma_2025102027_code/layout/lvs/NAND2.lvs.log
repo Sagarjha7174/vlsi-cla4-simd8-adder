@@ -1,0 +1,25 @@
+
+Subcircuit summary:
+Circuit 1: NAND2                           |Circuit 2: NAND2                           
+-------------------------------------------|-------------------------------------------
+nfet (2)                                   |nfet (2)                                   
+pfet (2)                                   |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NAND2                           |Circuit 2: NAND2                           
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+Y                                          |y                                          
+gnd                                        |gnd                                        
+A                                          |a                                          
+B                                          |b                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes NAND2 and NAND2 are equivalent.
+
+Final result: Circuits match uniquely.
+.

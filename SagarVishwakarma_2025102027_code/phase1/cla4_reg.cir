@@ -1,0 +1,34 @@
+.subckt CLA4_REG a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk sum0 sum1 sum2 sum3 cout
+
+XFFA0 a0_in clki a0 a0b DFF
+XFFB0 b0_in clki b0 b0b DFF
+XFFA1 a1_in clki a1 a1b DFF
+XFFB1 b1_in clki b1 b1b DFF
+XFFA2 a2_in clki a2 a2b DFF
+XFFB2 b2_in clki b2 b2b DFF
+XFFA3 a3_in clki a3 a3b DFF
+XFFB3 b3_in clki b3 b3b DFF
+XFFC0 c0_in clki c0 c0b DFF
+
+XCK1 clk ck1 INV wp=16 wn=8
+XCK2 ck1 clki INV wp=16 wn=8
+XCK3 ck1 clki INV wp=16 wn=8
+XCK4 ck1 clki INV wp=16 wn=8
+XCK5 ck1 clki INV wp=16 wn=8
+XCK6 ck1 clki INV wp=16 wn=8
+XCK7 ck1 clki INV wp=16 wn=8
+
+XCORE a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b c0 c0b s0 s1 s2 s3 c4 c4b CLA4
+
+XLD0 s0 ld0 INV wp=20 wn=10
+XLD1 s1 ld1 INV wp=20 wn=10
+XLD2 s2 ld2 INV wp=20 wn=10
+XLD3 s3 ld3 INV wp=20 wn=10
+
+XFFS0 s0 clki sum0 sum0b DFF
+XFFS1 s1 clki sum1 sum1b DFF
+XFFS2 s2 clki sum2 sum2b DFF
+XFFS3 s3 clki sum3 sum3b DFF
+XFFCO c4 clki cout coutb DFF
+
+.ends CLA4_REG

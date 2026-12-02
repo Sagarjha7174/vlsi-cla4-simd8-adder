@@ -1,0 +1,12 @@
+INV       2
+NAND2     4
+NOR2      4
+AOI21     6
+OAI21     6
+AOI22     8
+DFF       15
+PG4       84
+CARRY4    74
+SUM4      40
+CLA4      198
+CLA4_REG  430

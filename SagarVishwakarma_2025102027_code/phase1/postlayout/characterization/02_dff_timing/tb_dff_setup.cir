@@ -1,0 +1,28 @@
+* DFF clock-to-Q and setup-time sweep  (NGSPICE/gates/dff.cir)
+*   tsu = time from D 50% to CLK 50%  (D rising, 50 ps edges)
+*   load: 2 AOI22 inputs on Q and 2 on QB
+.include "../../common.cir"
+.include "../../cells.cir"
+.param tsu = 500p
+VCLK clk 0 PWL(0 0 0.5n 0 0.55n {supply} 1.0n {supply} 1.05n 0 2n 0 2.05n {supply} 4n {supply} 4.05n 0 6n 0 6.05n {supply} 8n {supply})
+VD   d   0 PWL(0 0 {2n-tsu} 0 {2.05n-tsu} {supply} 5n {supply} 5.05n 0)
+XFF  d clk q qb DFF
+XL1 q  vdd 0 0 o1 AOI22
+XL2 q  vdd 0 0 o2 AOI22
+XL3 qb vdd 0 0 o3 AOI22
+XL4 qb vdd 0 0 o4 AOI22
+.tran 1p 8n
+.control
+run
+meas tran tcq_r TRIG v(clk) VAL=0.9 RISE=2 TARG v(q) VAL=0.9 TD=1.5n RISE=1
+meas tran tcq_f TRIG v(clk) VAL=0.9 RISE=3 TARG v(q) VAL=0.9 TD=5.5n FALL=1
+foreach s 500p 400p 300p 250p 200p 180p 160p 150p 140p 130p 120p 115p 110p 105p 100p 95p 90p 85p 80p 75p 70p 65p 60p 55p 50p 45p 40p 38p 36p 34p 32p 30p 28p 26p 24p 22p 20p 15p 10p 5p 0p -10p -20p -40p
+  alterparam tsu = $s
+  reset
+  run
+  echo "TSU $s"
+  meas tran tcq TRIG v(clk) VAL=0.9 RISE=2 TARG v(q) VAL=0.9 TD=1.5n RISE=1
+  meas tran qend FIND v(q) AT=3.9n
+end
+.endc
+.end

@@ -1,0 +1,25 @@
+
+Subcircuit summary:
+Circuit 1: NOR2                            |Circuit 2: NOR2                            
+-------------------------------------------|-------------------------------------------
+nfet (2)                                   |nfet (2)                                   
+pfet (2)                                   |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NOR2                            |Circuit 2: NOR2                            
+-------------------------------------------|-------------------------------------------
+gnd                                        |gnd                                        
+B                                          |b                                          
+A                                          |a                                          
+vdd                                        |vdd                                        
+Y                                          |y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes NOR2 and NOR2 are equivalent.
+
+Final result: Circuits match uniquely.
+.

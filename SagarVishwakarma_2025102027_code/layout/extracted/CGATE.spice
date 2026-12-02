@@ -1,0 +1,100 @@
+* NGSPICE file created from CGATE.ext - technology: scmos
+
+.global Vdd gnd 
+
+.subckt INV A Y vdd gnd
+M1000 Y A gnd gnd nfet w=0.36u l=0.18u
++  ad=0.1944p pd=1.8u as=0.1944p ps=1.8u
+M1001 Y A vdd vdd pfet w=0.72u l=0.18u
++  ad=0.3888p pd=2.52u as=0.3888p ps=2.52u
+C0 gnd Y 0.07fF
+C1 gnd A 0.02fF
+C2 Y A 0.07fF
+C3 vdd Y 0.02fF
+C4 vdd A 0.06fF
+C5 gnd gnd 0.09fF
+C6 Y gnd 0.14fF
+C7 A gnd 0.30fF
+C8 vdd gnd 0.64fF
+.ends
+
+.subckt NOR2 A B Y vdd gnd
+M1000 Y A gnd gnd nfet w=0.36u l=0.18u
++  ad=0.2592p pd=2.16u as=0.3888p ps=3.6u
+M1001 Y B a_10_40# vdd pfet w=1.44u l=0.18u
++  ad=0.7776p pd=3.96u as=1.0368p ps=4.32u
+M1002 gnd B Y gnd nfet w=0.36u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1003 a_10_40# A vdd vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0.7776p ps=3.96u
+C0 B gnd 0.02fF
+C1 A gnd 0.02fF
+C2 Y B 0.21fF
+C3 Y A 0.07fF
+C4 vdd Y 0.04fF
+C5 vdd B 0.06fF
+C6 vdd A 0.06fF
+C7 Y gnd 0.10fF
+C8 gnd gnd 0.16fF
+C9 Y gnd 0.15fF
+C10 B gnd 0.30fF
+C11 A gnd 0.30fF
+C12 vdd gnd 1.14fF
+.ends
+
+.subckt NAND2 B A Y vdd gnd a_10_10#
+M1000 a_10_10# B gnd gnd nfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.3888p ps=2.52u
+M1001 vdd A Y vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=5.04u as=0.5184p ps=2.88u
+M1002 Y A a_10_10# gnd nfet w=0.72u l=0.18u
++  ad=0.3888p pd=2.52u as=0p ps=0u
+M1003 Y B vdd vdd pfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 B Y 0.07fF
+C1 vdd Y 0.02fF
+C2 A vdd 0.10fF
+C3 B vdd 0.06fF
+C4 gnd B 0.02fF
+C5 A Y 0.22fF
+C6 gnd gnd 0.14fF
+C7 Y gnd 0.17fF
+C8 A gnd 0.20fF
+C9 B gnd 0.28fF
+C10 vdd gnd 1.14fF
+.ends
+
+.subckt CGATE vdd gnd c4b M cin1 c4 cin1b
+Xim M im/Y vdd gnd INV
+Xnor1 c4b M cin1 vdd gnd NOR2
+Xnor2 c4b M cin1 vdd gnd NOR2
+Xnan2 im/Y c4 cin1b vdd gnd nan2/a_10_10# NAND2
+Xnan1 im/Y c4 cin1b vdd gnd nan1/a_10_10# NAND2
+C0 M im/Y 0.28fF
+C1 vdd im/Y 0.20fF
+C2 c4 im/Y 0.14fF
+C3 cin1b gnd 0.04fF
+C4 c4b cin1 0.35fF
+C5 c4b im/Y 0.10fF
+C6 cin1b vdd 0.32fF
+C7 cin1b c4 0.20fF
+C8 cin1 im/Y 0.11fF
+C9 vdd M 0.47fF
+C10 c4b gnd 0.19fF
+C11 vdd c4 0.53fF
+C12 cin1b nan2/a_10_10# 0.02fF
+C13 c4b M 0.02fF
+C14 gnd im/Y 0.04fF
+C15 M cin1 0.62fF
+C16 vdd cin1 0.44fF
+C17 cin1b im/Y 0.08fF
+C18 cin1b 0 0.70fF
+C19 c4 0 0.60fF
+C20 im/Y 0 0.51fF
+C21 cin1 0 0.74fF
+C22 c4b 0 0.70fF
+C23 gnd 0 0.44fF
+C24 M 0 1.25fF
+C25 vdd 0 0.58fF
+.ends
+

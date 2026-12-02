@@ -1,0 +1,26 @@
+* NGSPICE file created from NAND2.ext - technology: scmos
+
+.global Vdd gnd 
+
+.subckt NAND2 B A Y vdd gnd
+M1000 a_10_10# B gnd gnd nfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.3888p ps=2.52u
+M1001 vdd A Y vdd pfet w=0.72u l=0.18u
++  ad=0.7776p pd=5.04u as=0.5184p ps=2.88u
+M1002 Y A a_10_10# gnd nfet w=0.72u l=0.18u
++  ad=0.3888p pd=2.52u as=0p ps=0u
+M1003 Y B vdd vdd pfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 vdd Y 0.02fF
+C1 vdd B 0.06fF
+C2 B gnd 0.02fF
+C3 vdd A 0.10fF
+C4 B Y 0.07fF
+C5 A Y 0.22fF
+C6 gnd gnd 0.14fF
+C7 Y gnd 0.17fF
+C8 A gnd 0.20fF
+C9 B gnd 0.28fF
+C10 vdd gnd 1.14fF
+.ends
+

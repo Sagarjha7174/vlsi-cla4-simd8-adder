@@ -1,0 +1,4 @@
+.subckt INV A Y wp=8 wn=4
+    Mp Y A vdd vdd CMOSP W={wp*lambda} L={2*lambda}
+    Mn Y A 0 0 CMOSN W={wn*lambda} L={2*lambda}
+.ends INV

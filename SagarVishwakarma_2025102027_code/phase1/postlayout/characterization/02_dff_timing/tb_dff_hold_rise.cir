@@ -1,0 +1,24 @@
+* DFF hold-time sweep, D rises th after the clock edge (old value = 0)
+*   th = D 50% minus CLK 50%; negative th = D changes BEFORE the edge
+*   hold met if Q still shows the old value (0) after the edge
+.include "../../common.cir"
+.include "../../cells.cir"
+.param th = 100p
+VCLK clk 0 PULSE(0 {supply} 2n 50p 50p 1.95n 4n)
+VD   d   0 PWL(0 0 {2.025n+th-25p} 0 {2.025n+th+25p} {supply})
+XFF  d clk q qb DFF
+XL1 q  vdd 0 0 o1 AOI22
+XL2 q  vdd 0 0 o2 AOI22
+XL3 qb vdd 0 0 o3 AOI22
+XL4 qb vdd 0 0 o4 AOI22
+.tran 1p 3.5n
+.control
+foreach h 60p 55p 50p 45p 40p 35p 30p 25p 20p 15p 10p 5p 0p -5p -10p -15p -20p -25p -30p -35p -40p -45p -50p -55p -60p -65p -70p -75p -80p -85p -90p -95p -100p -105p -110p -115p -120p -125p -130p -135p -140p -145p -150p -155p -160p -165p -170p -175p -180p -185p -190p -195p -200p
+  alterparam th = $h
+  reset
+  run
+  echo "TH $h"
+  meas tran qend FIND v(q) AT=3.4n
+end
+.endc
+.end

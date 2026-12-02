@@ -1,0 +1,15 @@
+transitions: 4608   functional failures: 0
+worst 10 (Q -> last core output):
+   541.8 ps  clk->out  814.0  b1->s3  A=0101 B=1001 c0=1 -> A=0101 B=1011 c0=1
+   541.8 ps  clk->out  814.1  b1->s3  A=1101 B=0001 c0=1 -> A=1101 B=0011 c0=1
+   540.8 ps  clk->out  815.7  b1->s3  A=1101 B=0001 c0=0 -> A=1101 B=0011 c0=0
+   540.8 ps  clk->out  815.5  b1->s3  A=0101 B=1001 c0=0 -> A=0101 B=1011 c0=0
+   539.3 ps  clk->out  811.6  b1->s3  A=0001 B=1101 c0=1 -> A=0001 B=1111 c0=1
+   538.9 ps  clk->out  811.3  b1->s3  A=1001 B=0101 c0=1 -> A=1001 B=0111 c0=1
+   538.2 ps  clk->out  812.9  b1->s3  A=0001 B=1101 c0=0 -> A=0001 B=1111 c0=0
+   538.0 ps  clk->out  812.8  b1->s3  A=1001 B=0101 c0=0 -> A=1001 B=0111 c0=0
+   532.5 ps  clk->out  805.9  b1->s2  A=1001 B=1001 c0=1 -> A=1001 B=1011 c0=1
+   531.7 ps  clk->out  807.7  b1->s2  A=1001 B=1001 c0=0 -> A=1001 B=1011 c0=0
+input-FF clk->Q: min 265.2  max 346.6  mean 300.2 ps
+worst clk->core output: 814.0 ps
+fastest clk->core output: 372.8 ps  (A=1111 B=1110 c0=0 -> A=1111 B=1110 c0=1)

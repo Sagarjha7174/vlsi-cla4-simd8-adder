@@ -1,0 +1,4 @@
+SIMD8 mode 0: worst 1037.5 ps (b1 -> s5, (253, 1, 0) -> (253, 3, 0))
+SIMD8 mode 0: cin0 -> s7 with A=FF B=00: 545.4 ps
+BASE8 mode 0: worst 1167.2 ps (b1 -> s5, (253, 1, 0) -> (253, 3, 0))
+BASE8 mode 0: cin0 -> s7 with A=FF B=00: 672.6 ps

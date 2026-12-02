@@ -1,0 +1,35 @@
+* limiting case worstc1: v0=481 v1=449, waveforms at T=1066 ps (pass) and 1065 ps (fail)
+.include "../../common.cir"
+.include "../../cells.cir"
+.include "../../pg4.cir"
+.include "../../carry4.cir"
+.include "../../sum4.cir"
+.include "../../cla4.cir"
+.include "../../cla4_reg.cir"
+.param T=1066p
+Va0_in a0_in 0 PWL(0 1.8 1n 1.8 1.05n 1.8)
+Va1_in a1_in 0 PWL(0 0.0 1n 0.0 1.05n 0.0)
+Va2_in a2_in 0 PWL(0 0.0 1n 0.0 1.05n 0.0)
+Va3_in a3_in 0 PWL(0 0.0 1n 0.0 1.05n 0.0)
+Vb0_in b0_in 0 PWL(0 0.0 1n 0.0 1.05n 0.0)
+Vb1_in b1_in 0 PWL(0 1.8 1n 1.8 1.05n 0.0)
+Vb2_in b2_in 0 PWL(0 1.8 1n 1.8 1.05n 1.8)
+Vb3_in b3_in 0 PWL(0 1.8 1n 1.8 1.05n 1.8)
+Vc0_in c0_in 0 PWL(0 1.8 1n 1.8 1.05n 1.8)
+VCLK clk 0 PWL(0 0 0.5n 0 0.55n 1.8 1.5n 1.8 1.55n 0 3n 0 3.05n 1.8 {3n+T/2} 1.8 {3n+T/2+50p} 0 {3n+T} 0 {3n+T+50p} 1.8)
+XDUT a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk sum0 sum1 sum2 sum3 cout CLA4_REG
+.tran 1p 6n
+.control
+set wr_singlescale
+run
+meas tran tbuf TRIG v(clk) VAL=0.9 RISE=2 TARG v(xdut.xcla4_reg.ck7_Y) VAL=0.9 RISE=2
+meas tran tcrit TRIG v(clk) VAL=0.9 RISE=2 TARG v(xdut.xcla4_reg.xld3_a) VAL=0.9 RISE=LAST
+meas tran sum3_end FIND v(sum3) AT=5.5n
+wrdata wave_pass.out v(clk) v(xdut.xcla4_reg.ffb1_q) v(xdut.xcla4_reg.ffb1_qb) v(xdut.xcla4_reg.xld3_a) v(xdut.xcla4_reg.ffco_d) v(sum3) v(cout) v(xdut.xcla4_reg.ck7_Y)
+alterparam T=1065p
+reset
+run
+meas tran sum3_endf FIND v(sum3) AT=5.5n
+wrdata wave_fail.out v(clk) v(xdut.xcla4_reg.ffb1_q) v(xdut.xcla4_reg.ffb1_qb) v(xdut.xcla4_reg.xld3_a) v(xdut.xcla4_reg.ffco_d) v(sum3) v(cout) v(xdut.xcla4_reg.ck7_Y)
+.endc
+.end

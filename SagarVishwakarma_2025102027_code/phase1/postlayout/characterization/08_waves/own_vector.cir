@@ -1,0 +1,29 @@
+.include "../../common.cir"
+.include "../../cells.cir"
+.include "../../pg4.cir"
+.include "../../carry4.cir"
+.include "../../sum4.cir"
+.include "../../cla4.cir"
+.include "../../cla4_reg.cir"
+Va0_in a0_in 0 PWL(0 1.8 1n 1.8)
+Va1_in a1_in 0 PWL(0 0 1n 0)
+Va2_in a2_in 0 PWL(0 0 1n 0)
+Va3_in a3_in 0 PWL(0 1.8 1n 1.8)
+Vb0_in b0_in 0 PWL(0 1.8 1n 1.8)
+Vb1_in b1_in 0 PWL(0 0 1.5n 0 1.55n 1.8)
+Vb2_in b2_in 0 PWL(0 0 1n 0)
+Vb3_in b3_in 0 PWL(0 1.8 1n 1.8)
+Vc0_in c0_in 0 PWL(0 1.8 1n 1.8)
+VCLK clk 0 PULSE(0 1.8 0.5n 50p 50p 0.95n 2n)
+XDUT a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk sum0 sum1 sum2 sum3 cout CLA4_REG
+.tran 1p 4.4n
+.control
+run
+meas tran tpd_s1 TRIG v(xdut.xcla4_reg.ffb1_q) VAL=0.9 TD=2.5n RISE=1 TARG v(xdut.xcla4_reg.xld1_a) VAL=0.9 FALL=LAST
+meas tran tpd_s2 TRIG v(xdut.xcla4_reg.ffb1_q) VAL=0.9 TD=2.5n RISE=1 TARG v(xdut.xcla4_reg.xld2_a) VAL=0.9 RISE=LAST
+meas tran s0_min MIN v(xdut.xcla4_reg.xld0_a) FROM=2.5n TO=4.4n
+meas tran s3_max MAX v(xdut.xcla4_reg.xld3_a) FROM=2.5n TO=4.4n
+meas tran c4_min MIN v(xdut.xcla4_reg.ffco_d) FROM=2.5n TO=4.4n
+wrdata own_vector.out v(xdut.xcla4_reg.ffb1_q) v(xdut.xcla4_reg.xld0_a) v(xdut.xcla4_reg.xld1_a) v(xdut.xcla4_reg.xld2_a) v(xdut.xcla4_reg.xld3_a) v(xdut.xcla4_reg.ffco_d)
+.endc
+.end

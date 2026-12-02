@@ -1,0 +1,9 @@
+.subckt CLA4 a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b c0 c0b s0 s1 s2 s3 c4 c4b
+
+XPG4 a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b p0 p1 p2 p3 p0b p1b p2b p3b g0 g1 g2 g3 g2b PG4
+
+XCARRY4 p0 p1 p2 p3 p2b g0 g1 g2 g3 g2b c0 c0b c1b c2 c3b c4b CARRY4
+
+XSUM4 p0 p1 p2 p3 p0b p1b p2b p3b c0 c0b c1b c2 c3b c4b c4 s0 s1 s2 s3 SUM4
+
+.ends CLA4

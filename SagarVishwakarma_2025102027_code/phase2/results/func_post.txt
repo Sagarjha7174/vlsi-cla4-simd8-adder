@@ -1,0 +1,2 @@
+SIMD8: 424/424 vectors pass (212 in mode 0, 212 in mode 1)
+BASE8: 424/424 vectors pass

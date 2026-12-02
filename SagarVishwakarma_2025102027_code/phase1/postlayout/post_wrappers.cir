@@ -1,0 +1,10 @@
+* post-layout wrappers: schematic port order -> extracted cells
+.subckt CLA4_REG a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk sum0 sum1 sum2 sum3 cout
+Xcla4_reg 0 vdd a3_in b3_in a2_in b2_in a1_in b1_in a0_in b0_in c0_in clk sum0 sum1 sum2 sum3 cout CLA4_REG_x
+.ends CLA4_REG
+.subckt CLA4 a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b c0 c0b s0 s1 s2 s3 c4 c4b
+Xcla4 vdd 0 a3 b3 b3b a3b b2b a2 a2b b2 a1 b1 b1b a1b a0 b0 b0b a0b c0b c0 s0 s1 c4b s2 s3 c4 int_xsum4_c2 int_xpg4_p0 int_xpg4_p1 int_xpg4_p3 int_xpg4_p2b CLA4_x
+.ends CLA4
+.subckt DFF D CLK Q QB
+Xdff vdd 0 D CLK Q QB int_s3_B int_s1_a_10_40_h int_s2_A int_qi_Y int_s3_Y DFF_x
+.ends DFF

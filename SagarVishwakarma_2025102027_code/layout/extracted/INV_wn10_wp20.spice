@@ -1,0 +1,24 @@
+* NGSPICE file created from INV_wn10_wp20.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt INV_wn10_wp20 A Y vdd gnd
+M1000 Y A gnd Gnd nfet w=0.45u l=0.18u
++  ad=0.324p pd=2.34u as=0.486p ps=3.96u
+M1001 vdd A Y vdd pfet w=0.9u l=0.18u
++  ad=0.972p pd=5.76u as=0.648p ps=3.24u
+M1002 gnd A Y Gnd nfet w=0.45u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1003 Y A vdd vdd pfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 A gnd 0.02fF
+C1 vdd A 0.13fF
+C2 Y gnd 0.07fF
+C3 Y A 0.15fF
+C4 vdd Y 0.02fF
+C5 gnd Gnd 0.14fF
+C6 Y Gnd 0.12fF
+C7 A Gnd 0.47fF
+C8 vdd Gnd 1.00fF
+.ends
+

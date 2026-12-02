@@ -1,0 +1,13 @@
+.include "../../common.cir"
+.include "../../cells.cir"
+VCLK clk 0 PULSE(0 1.8 1n 50p 50p 0.95n 2n)
+VD d 0 PWL(0 0 1.6n 0 1.65n 1.8 4.2n 1.8 4.25n 0 4.6n 0 4.65n 1.8 6.4n 1.8 6.45n 0 8.3n 0 8.35n 1.8 9.6n 1.8 9.65n 0 12.2n 0 12.25n 1.8 13.5n 1.8 13.55n 0 16.6n 0 16.65n 1.8 18.4n 1.8 18.45n 0)
+XFF d clk q qb DFF
+XL1 q  vdd 0 0 o1 AOI22
+XL2 qb vdd 0 0 o2 AOI22
+.tran 1p 20n
+.control
+run
+wrdata dff_func.out v(clk) v(d) v(q) v(qb)
+.endc
+.end

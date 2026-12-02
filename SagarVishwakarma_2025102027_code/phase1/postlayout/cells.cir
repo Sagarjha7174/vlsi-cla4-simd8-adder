@@ -1,0 +1,9 @@
+* schematic gates (used only as testbench loads) + post-layout DFF/CLA4/CLA4_REG
+.include "../gates/nor2.cir"
+.include "../gates/nand2.cir"
+.include "../gates/aoi22.cir"
+.include "../gates/aoi21.cir"
+.include "../gates/oai21.cir"
+.include "../gates/inverter.cir"
+.include "post_extracted.cir"
+.include "post_wrappers.cir"

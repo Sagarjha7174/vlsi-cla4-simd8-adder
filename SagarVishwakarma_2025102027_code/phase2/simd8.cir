@@ -1,0 +1,34 @@
+.subckt CGATE c4 c4b M cin1 cin1b
+XIM   M    Mb          INV
+XNOR1 c4b  M    cin1   NOR2
+XNOR2 c4b  M    cin1   NOR2
+XNAN1 c4   Mb   cin1b  NAND2
+XNAN2 c4   Mb   cin1b  NAND2
+.ends CGATE
+
+.subckt SIMD8 a0 a1 a2 a3 a4 a5 a6 a7 a0b a1b a2b a3b a4b a5b a6b a7b b0 b1 b2 b3 b4 b5 b6 b7 b0b b1b b2b b3b b4b b5b b6b b7b cin0 cin0b M s0 s1 s2 s3 s4 s5 s6 s7 c4 c8
+XCLA0 a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b cin0 cin0b s0 s1 s2 s3 c4 c4b CLA4
+XGATE c4 c4b M cin1 cin1b CGATE
+XCLA1 a4 a5 a6 a7 a4b a5b a6b a7b b4 b5 b6 b7 b4b b5b b6b b7b cin1 cin1b s4 s5 s6 s7 c8 c8b CLA4
+XLD0 s0 ld0 INV wp=20 wn=10
+XLD1 s1 ld1 INV wp=20 wn=10
+XLD2 s2 ld2 INV wp=20 wn=10
+XLD3 s3 ld3 INV wp=20 wn=10
+XLD4 s4 ld4 INV wp=20 wn=10
+XLD5 s5 ld5 INV wp=20 wn=10
+XLD6 s6 ld6 INV wp=20 wn=10
+XLD7 s7 ld7 INV wp=20 wn=10
+.ends SIMD8
+
+.subckt BASE8 a0 a1 a2 a3 a4 a5 a6 a7 a0b a1b a2b a3b a4b a5b a6b a7b b0 b1 b2 b3 b4 b5 b6 b7 b0b b1b b2b b3b b4b b5b b6b b7b cin0 cin0b s0 s1 s2 s3 s4 s5 s6 s7 c4 c8
+XCLA0 a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b cin0 cin0b s0 s1 s2 s3 c4 c4b CLA4
+XCLA1 a4 a5 a6 a7 a4b a5b a6b a7b b4 b5 b6 b7 b4b b5b b6b b7b c4 c4b s4 s5 s6 s7 c8 c8b CLA4
+XLD0 s0 ld0 INV wp=20 wn=10
+XLD1 s1 ld1 INV wp=20 wn=10
+XLD2 s2 ld2 INV wp=20 wn=10
+XLD3 s3 ld3 INV wp=20 wn=10
+XLD4 s4 ld4 INV wp=20 wn=10
+XLD5 s5 ld5 INV wp=20 wn=10
+XLD6 s6 ld6 INV wp=20 wn=10
+XLD7 s7 ld7 INV wp=20 wn=10
+.ends BASE8

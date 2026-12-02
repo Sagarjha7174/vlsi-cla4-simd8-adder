@@ -1,0 +1,6 @@
+.subckt NOR2 A B Y wp=8 wn=4
+MP1 x1 A vdd vdd CMOSP W={2*wp*lambda} L={2*lambda}
+MP2 Y B x1 vdd CMOSP W={2*wp*lambda} L={2*lambda}
+MN1 Y A 0 0 CMOSN W={wn*lambda} L={2*lambda}
+MN2 Y B 0 0 CMOSN W={wn*lambda} L={2*lambda}
+.ends NAND2

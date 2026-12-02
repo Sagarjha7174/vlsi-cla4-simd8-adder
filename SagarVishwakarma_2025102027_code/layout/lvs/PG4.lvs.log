@@ -1,0 +1,122 @@
+
+Subcircuit summary:
+Circuit 1: NAND2                           |Circuit 2: NAND2                           
+-------------------------------------------|-------------------------------------------
+nfet (2)                                   |nfet (2)                                   
+pfet (2)                                   |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NAND2                           |Circuit 2: NAND2                           
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+Y                                          |y                                          
+gnd                                        |gnd                                        
+A                                          |a                                          
+B                                          |b                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes NAND2 and NAND2 are equivalent.
+
+Subcircuit summary:
+Circuit 1: AOI22                           |Circuit 2: AOI22                           
+-------------------------------------------|-------------------------------------------
+nfet (4)                                   |nfet (4)                                   
+pfet (4)                                   |pfet (4)                                   
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: AOI22                           |Circuit 2: AOI22                           
+-------------------------------------------|-------------------------------------------
+Y                                          |y                                          
+A                                          |a                                          
+B                                          |b                                          
+C                                          |c                                          
+D                                          |d                                          
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes AOI22 and AOI22 are equivalent.
+
+Subcircuit summary:
+Circuit 1: NOR2                            |Circuit 2: NOR2                            
+-------------------------------------------|-------------------------------------------
+nfet (2)                                   |nfet (2)                                   
+pfet (2)                                   |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NOR2                            |Circuit 2: NOR2                            
+-------------------------------------------|-------------------------------------------
+gnd                                        |gnd                                        
+B                                          |b                                          
+A                                          |a                                          
+vdd                                        |vdd                                        
+Y                                          |y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes NOR2 and NOR2 are equivalent.
+
+Subcircuit summary:
+Circuit 1: PG4                             |Circuit 2: PG4                             
+-------------------------------------------|-------------------------------------------
+NAND2 (1)                                  |NAND2 (1)                                  
+AOI22 (8)                                  |AOI22 (8)                                  
+NOR2 (4)                                   |NOR2 (4)                                   
+Number of devices: 13                      |Number of devices: 13                      
+Number of nets: 31                         |Number of nets: 31                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: PG4                             |Circuit 2: PG4                             
+-------------------------------------------|-------------------------------------------
+a0                                         |a0                                         
+a1                                         |a1                                         
+a3                                         |a3                                         
+b0                                         |b0                                         
+b1                                         |b1                                         
+b3                                         |b3                                         
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+p2                                         |p2                                         
+p2b                                        |p2b                                        
+p0                                         |p0                                         
+p1                                         |p1                                         
+p3                                         |p3                                         
+p0b                                        |p0b                                        
+p1b                                        |p1b                                        
+p3b                                        |p3b                                        
+g2                                         |g2                                         
+g0                                         |g0                                         
+g1                                         |g1                                         
+g3                                         |g3                                         
+g2b                                        |g2b                                        
+a2                                         |a2                                         
+b2                                         |b2                                         
+a2b                                        |a2b                                        
+b2b                                        |b2b                                        
+a0b                                        |a0b                                        
+a1b                                        |a1b                                        
+a3b                                        |a3b                                        
+b0b                                        |b0b                                        
+b1b                                        |b1b                                        
+b3b                                        |b3b                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes PG4 and PG4 are equivalent.
+
+Final result: Circuits match uniquely.
+.

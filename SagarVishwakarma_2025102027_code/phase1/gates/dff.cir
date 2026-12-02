@@ -1,0 +1,17 @@
+.subckt DFF D CLK Q QB
+MP1  n1  D    vdd vdd CMOSP W={16*lambda} L={2*lambda}
+MP2  X   CLK  n1  vdd CMOSP W={16*lambda} L={2*lambda}
+MN1  X   D    0   0   CMOSN W={4*lambda}  L={2*lambda}
+MP3  Y   CLK  vdd vdd CMOSP W={8*lambda}  L={2*lambda}
+MN2  Y   X    n2  0   CMOSN W={8*lambda}  L={2*lambda}
+MN3  n2  CLK  0   0   CMOSN W={8*lambda}  L={2*lambda}
+MP4  NQ  Y    vdd vdd CMOSP W={8*lambda}  L={2*lambda}
+MN4  NQ  CLK  n3  0   CMOSN W={8*lambda}  L={2*lambda}
+MN5  n3  Y    0   0   CMOSN W={8*lambda}  L={2*lambda}
+MP6  Q   NQ   vdd vdd CMOSP W={16*lambda} L={2*lambda}
+MN6  Q   NQ   0   0   CMOSN W={8*lambda}  L={2*lambda}
+MP7  QI  NQ   vdd vdd CMOSP W={8*lambda}  L={2*lambda}
+MN7  QI  NQ   0   0   CMOSN W={4*lambda}  L={2*lambda}
+MP8  QB  QI   vdd vdd CMOSP W={16*lambda} L={2*lambda}
+MN8  QB  QI   0   0   CMOSN W={8*lambda}  L={2*lambda}
+.ends DFF

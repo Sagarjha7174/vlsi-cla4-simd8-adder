@@ -1,0 +1,65 @@
+* CLA4 EXHAUSTIVE TESTBENCH : all 512 input combinations
+*   vector v = 0..511 held for 2 ns :  A = v[3:0], B = v[7:4], c0 = v[8]
+*   expected :  {c4,s3,s2,s1,s0} = A + B + c0
+*   each input is a square wave; bit k toggles every 2n * 2^k
+*   PULSE(V1 V2 TD TR TF PW PER)
+
+.include "../../common.cir"
+.include "../../cells.cir"
+.include "../../pg4.cir"
+.include "../../carry4.cir"
+.include "../../sum4.cir"
+.include "../../cla4.cir"
+
+.param tr = 50p
+
+* --------------------------------
+* OPERAND A  (bits 0..3)
+* --------------------------------
+VA0  a0  0 PULSE(0 {supply}    2n {tr} {tr}    {2n-tr}    4n)
+VA1  a1  0 PULSE(0 {supply}    4n {tr} {tr}    {4n-tr}    8n)
+VA2  a2  0 PULSE(0 {supply}    8n {tr} {tr}    {8n-tr}   16n)
+VA3  a3  0 PULSE(0 {supply}   16n {tr} {tr}   {16n-tr}   32n)
+
+VA0B a0b 0 PULSE({supply} 0    2n {tr} {tr}    {2n-tr}    4n)
+VA1B a1b 0 PULSE({supply} 0    4n {tr} {tr}    {4n-tr}    8n)
+VA2B a2b 0 PULSE({supply} 0    8n {tr} {tr}    {8n-tr}   16n)
+VA3B a3b 0 PULSE({supply} 0   16n {tr} {tr}   {16n-tr}   32n)
+
+* --------------------------------
+* OPERAND B  (bits 4..7 of v)
+* --------------------------------
+VB0  b0  0 PULSE(0 {supply}   32n {tr} {tr}   {32n-tr}   64n)
+VB1  b1  0 PULSE(0 {supply}   64n {tr} {tr}   {64n-tr}  128n)
+VB2  b2  0 PULSE(0 {supply}  128n {tr} {tr}  {128n-tr}  256n)
+VB3  b3  0 PULSE(0 {supply}  256n {tr} {tr}  {256n-tr}  512n)
+
+VB0B b0b 0 PULSE({supply} 0   32n {tr} {tr}   {32n-tr}   64n)
+VB1B b1b 0 PULSE({supply} 0   64n {tr} {tr}   {64n-tr}  128n)
+VB2B b2b 0 PULSE({supply} 0  128n {tr} {tr}  {128n-tr}  256n)
+VB3B b3b 0 PULSE({supply} 0  256n {tr} {tr}  {256n-tr}  512n)
+
+* --------------------------------
+* CARRY IN  (bit 8 of v)
+* --------------------------------
+VC0  c0  0 PULSE(0 {supply}  512n {tr} {tr}  {512n-tr} 1024n)
+VC0B c0b 0 PULSE({supply} 0  512n {tr} {tr}  {512n-tr} 1024n)
+
+* --------------------------------
+* DUT + OUTPUT LOAD
+* --------------------------------
+XDUT a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b c0 c0b s0 s1 s2 s3 c4 c4b CLA4
+
+CL0 s0 0 10f
+CL1 s1 0 10f
+CL2 s2 0 10f
+CL3 s3 0 10f
+CL4 c4 0 10f
+
+.control
+set wr_singlescale
+tran 10p 1024n
+linearize
+wrdata cla4_512.out v(s0) v(s1) v(s2) v(s3) v(c4) v(c4b)
+.endc
+.end

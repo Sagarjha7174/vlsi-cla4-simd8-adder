@@ -1,0 +1,19 @@
+* NGSPICE file created from DINV16.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt DINV16 A Y vdd gnd
+M1000 Y A gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.3888p pd=2.52u as=0.3888p ps=2.52u
+M1001 Y A vdd vdd pfet w=1.44u l=0.18u
++  ad=0.7776p pd=3.96u as=0.7776p ps=3.96u
+C0 vdd Y 0.02fF
+C1 A Y 0.07fF
+C2 vdd A 0.06fF
+C3 gnd A 0.02fF
+C4 gnd Gnd 0.09fF
+C5 Y Gnd 0.12fF
+C6 A Gnd 0.28fF
+C7 vdd Gnd 0.64fF
+.ends
+

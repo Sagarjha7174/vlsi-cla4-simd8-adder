@@ -1,0 +1,4 @@
+fmax = 1/(1037.5 + 26.3 + 5.0 ps) = 0.936 GHz, T = 1068.8 ps
+base: Pavg = 1.3060 mW
+simd_m0: Pavg = 1.3576 mW
+simd_m1: Pavg = 1.2203 mW

@@ -1,0 +1,7 @@
+.include "../../../TSMC_180nm.txt"
+
+.param lambda=0.09u
+.param supply = 1.8
+.global vdd
+
+VDD vdd 0 DC {supply}

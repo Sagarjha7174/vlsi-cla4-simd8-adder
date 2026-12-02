@@ -1,0 +1,17 @@
+INV cells DRC_ERRORS 0 LVS:Circuits match uniquely
+NAND2 cells DRC_ERRORS 0 LVS:Circuits match uniquely
+NOR2 cells DRC_ERRORS 0 LVS:Circuits match uniquely
+AOI21 cells DRC_ERRORS 0 LVS:Circuits match uniquely
+OAI21 cells DRC_ERRORS 0 LVS:Circuits match uniquely
+AOI22 cells DRC_ERRORS 0 LVS:Circuits match uniquely
+DINV cells DRC_ERRORS 0 LVS:(checked-inside-DFF/CLA4_REG)
+DINV16 cells DRC_ERRORS 0 LVS:(checked-inside-DFF/CLA4_REG)
+INV_wn10_wp20 cells DRC_ERRORS 0 LVS:(checked-inside-DFF/CLA4_REG)
+TSPCN cells DRC_ERRORS 0 LVS:(checked-inside-DFF/CLA4_REG)
+TSPCP cells DRC_ERRORS 0 LVS:(checked-inside-DFF/CLA4_REG)
+DFF blocks DRC_ERRORS 0 LVS:Circuits match uniquely
+PG4 blocks DRC_ERRORS 0 LVS:Circuits match uniquely
+CARRY4 blocks DRC_ERRORS 0 LVS:Circuits match uniquely
+SUM4 blocks DRC_ERRORS 0 LVS:Circuits match uniquely
+CLA4 blocks DRC_ERRORS 0 LVS:Circuits match uniquely
+CLA4_REG blocks DRC_ERRORS 0 LVS:Circuits match uniquely

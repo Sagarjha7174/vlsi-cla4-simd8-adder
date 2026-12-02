@@ -1,0 +1,8 @@
+.subckt AOI21 A B C Y wp=8 wn=4
+MP1 x1 A vdd vdd CMOSP W={2*wp*lambda} L={2*lambda}
+MP2 x1 B vdd vdd CMOSP W={2*wp*lambda} L={2*lambda}
+MP3 y C x1 vdd CMOSP W={2*wp*lambda} L={2*lambda}
+MN1 Y A x2 0 CMOSN W={2*wn*lambda} L={2*lambda}
+MN2 x2 B 0 0 CMOSN W={2*wn*lambda} L={2*lambda}
+MN3 Y C 0 0 CMOSN W={wn*lambda} L={2*lambda}
+.ends AOI21

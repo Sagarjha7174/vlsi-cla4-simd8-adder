@@ -1,0 +1,30 @@
+Flattening unmatched subcell DINV16 in circuit DFF (0)(2 instances)
+Flattening unmatched subcell TSPCP in circuit DFF (0)(1 instance)
+Flattening unmatched subcell TSPCN in circuit DFF (0)(2 instances)
+Flattening unmatched subcell DINV in circuit DFF (0)(1 instance)
+
+Subcircuit summary:
+Circuit 1: DFF                             |Circuit 2: DFF                             
+-------------------------------------------|-------------------------------------------
+nfet (8)                                   |nfet (8)                                   
+pfet (7)                                   |pfet (7)                                   
+Number of devices: 15                      |Number of devices: 15                      
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: DFF                             |Circuit 2: DFF                             
+-------------------------------------------|-------------------------------------------
+CLK                                        |clk                                        
+gnd                                        |gnd                                        
+vdd                                        |vdd                                        
+D                                          |d                                          
+Q                                          |q                                          
+QB                                         |qb                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes DFF and DFF are equivalent.
+
+Final result: Circuits match uniquely.
+.

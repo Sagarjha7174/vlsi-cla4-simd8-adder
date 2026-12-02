@@ -1,0 +1,26 @@
+
+Subcircuit summary:
+Circuit 1: OAI21                           |Circuit 2: OAI21                           
+-------------------------------------------|-------------------------------------------
+pfet (3)                                   |pfet (3)                                   
+nfet (3)                                   |nfet (3)                                   
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: OAI21                           |Circuit 2: OAI21                           
+-------------------------------------------|-------------------------------------------
+Y                                          |y                                          
+gnd                                        |gnd                                        
+A                                          |a                                          
+B                                          |b                                          
+C                                          |c                                          
+vdd                                        |vdd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes OAI21 and OAI21 are equivalent.
+
+Final result: Circuits match uniquely.
+.

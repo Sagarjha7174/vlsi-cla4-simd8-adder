@@ -1,0 +1,150 @@
+magic
+tech scmos
+timestamp 0
+use TSPCP  s1
+timestamp 0
+transform 1 0 0 0 1 -71
+box -4 0 36 71
+use TSPCN  s2
+timestamp 0
+transform 1 0 32 0 1 -71
+box -4 0 36 71
+use TSPCN  s3
+timestamp 0
+transform 1 0 64 0 1 -71
+box -4 0 36 71
+use DINV16  oq
+timestamp 0
+transform 1 0 96 0 1 -71
+box -4 0 22 71
+use DINV  qi
+timestamp 0
+transform 1 0 114 0 1 -71
+box -4 0 22 71
+use DINV16  oqb
+timestamp 0
+transform 1 0 132 0 1 -71
+box -4 0 22 71
+<< metal1 >>
+rect 0 -9 150 -3
+rect 0 -71 150 -65
+<< metal2 >>
+rect 2 10 7 15
+rect 34 10 39 15
+rect 107 -85 112 -80
+rect 143 -85 148 -80
+rect 57 -53 62 -48
+rect 66 -50 71 -45
+rect 125 -43 130 -38
+rect 134 -50 139 -45
+rect 89 -53 94 -48
+rect 98 -50 103 -45
+rect 116 -50 121 -45
+rect 107 -43 112 -38
+rect 107 -85 112 -80
+rect 143 -43 148 -38
+rect 143 -85 148 -80
+rect 12 -55 17 -50
+rect 52 -41 57 -36
+rect 2 -50 7 -45
+rect 2 10 7 15
+rect 21 -50 26 -45
+rect 34 -50 39 -45
+rect 84 -41 89 -36
+rect 34 10 39 15
+rect 94 -53 95 -50
+rect 95 -53 96 -50
+rect 96 -53 97 -50
+rect 97 -51 98 -50
+rect 101 -51 102 -50
+rect 119 -51 120 -50
+rect 12 -50 13 -49
+rect 16 -50 17 -49
+rect 37 -45 38 -41
+rect 83 -41 84 -40
+rect 83 -37 84 -36
+rect 134 -48 137 -40
+rect 91 -53 98 -50
+rect 91 -53 99 -50
+rect 91 -53 100 -48
+rect 91 -54 100 -50
+rect 92 -53 101 -47
+rect 93 -53 101 -47
+rect 94 -53 101 -47
+rect 95 -53 101 -47
+rect 98 -54 102 -47
+rect 95 -53 101 -47
+rect 116 -54 120 -47
+rect 92 -53 99 -50
+rect 92 -53 100 -48
+rect 92 -54 100 -50
+rect 92 -53 101 -50
+rect 92 -53 101 -50
+rect 93 -53 100 -48
+rect 91 -53 98 -48
+rect 93 -54 100 -50
+rect 93 -53 101 -50
+rect 93 -53 101 -50
+rect 91 -53 99 -48
+rect 94 -53 101 -50
+rect 94 -53 101 -50
+rect 91 -53 100 -48
+rect 97 -54 101 -47
+rect 91 -54 100 -48
+rect 91 -51 98 -47
+rect 91 -51 98 -47
+rect 91 -51 100 -47
+rect 12 -53 17 -46
+rect 49 -44 55 -38
+rect 80 -41 87 -36
+rect 34 -50 40 -42
+rect 34 -44 40 -37
+rect 81 -43 86 -34
+rect 34 -50 37 -41
+rect 34 -45 38 -38
+rect 34 -45 37 -37
+rect 34 -44 37 -37
+rect 59 -50 69 -47
+rect 59 -51 62 -47
+rect 134 -48 137 -40
+rect 127 -43 137 -40
+rect 91 -50 101 -47
+rect 91 -51 94 -47
+rect 116 -55 119 -47
+rect 98 -55 101 -47
+rect 107 -83 110 -40
+rect 143 -83 146 -40
+rect 52 -44 55 -38
+rect 49 -44 55 -41
+rect 49 -48 52 -41
+rect 13 -53 16 -45
+rect 2 -48 5 13
+rect 23 -50 37 -47
+rect 79 -40 87 -37
+rect 34 -50 37 -37
+rect 34 -40 37 13
+<< metal3 >>
+rect 98 -55 119 -52
+rect 13 -48 52 -45
+rect 34 -40 82 -37
+<< m3contact >>
+rect 115 -56 120 -51
+rect 97 -56 102 -51
+rect 48 -49 53 -44
+rect 12 -49 17 -44
+rect 78 -41 83 -36
+rect 33 -41 38 -36
+<< labels >>
+rlabel metal1 0 -9 150 -3 0 vdd
+port 1 nsew
+rlabel metal1 0 -71 150 -65 0 gnd
+port 2 nsew
+rlabel metal2 2 10 7 15 0 D
+port 3 nsew
+rlabel metal2 34 10 39 15 0 CLK
+port 4 nsew
+rlabel metal2 107 -85 112 -80 0 Q
+port 5 nsew
+rlabel metal2 143 -85 148 -80 0 QB
+port 6 nsew
+<< end >>

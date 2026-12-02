@@ -1,0 +1,13 @@
+.SUBCKT AOI22 A B C D Y
+
+MP1     x   A   vdd vdd CMOSP W={16*lambda} L={2*lambda}
+MP2     x   B   vdd vdd CMOSP W={16*lambda} L={2*lambda}
+MP3     Y   C   x   vdd CMOSP W={16*lambda} L={2*lambda}
+MP4     Y   D   x   vdd CMOSP W={16*lambda} L={2*lambda}
+
+MN1     Y   A   n1  0   CMOSN W={8*lambda} L={2*lambda}
+MN2     n1  B   0   0   CMOSN W={8*lambda} L={2*lambda}
+MN3     Y   C   n2  0   CMOSN W={8*lambda} L={2*lambda}
+MN4     n2  D   0   0   CMOSN W={8*lambda} L={2*lambda}
+
+.ENDS AOI22

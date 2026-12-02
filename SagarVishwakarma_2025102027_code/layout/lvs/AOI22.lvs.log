@@ -1,0 +1,27 @@
+
+Subcircuit summary:
+Circuit 1: AOI22                           |Circuit 2: AOI22                           
+-------------------------------------------|-------------------------------------------
+nfet (4)                                   |nfet (4)                                   
+pfet (4)                                   |pfet (4)                                   
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: AOI22                           |Circuit 2: AOI22                           
+-------------------------------------------|-------------------------------------------
+Y                                          |y                                          
+A                                          |a                                          
+B                                          |b                                          
+C                                          |c                                          
+D                                          |d                                          
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes AOI22 and AOI22 are equivalent.
+
+Final result: Circuits match uniquely.
+.

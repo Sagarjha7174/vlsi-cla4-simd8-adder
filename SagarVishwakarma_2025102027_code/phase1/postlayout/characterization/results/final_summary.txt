@@ -1,0 +1,19 @@
+PRE-LAYOUT CHARACTERIZATION SUMMARY  (CLA4_REG, TSMC 180 nm, VDD 1.8 V)
+DFF t_cq rise / fall          : 112.30 / 192.25 ps
+DFF t_setup (10 % t_cq push)  : 26.3 ps   (last capture 5 ps, fail 0 ps)
+DFF t_hold (worst direction)  : 5 ps   (D fall: ok -45/fail -50; D rise: ok 5/fail 0)
+CLA4 exhaustive               : PASS 512 / 512   FAIL 0
+Registered transitions        : 4608/4608 pass
+Spec-vector t_pd core / reg   : 313.414 / 324.1 ps
+Worst t_pd (Q -> core out)    : 877.3 ps
+Worst / fastest clk->core out : 1263.2 / 534.6 ps
+T_min (pass/fail)             : 1066 / 1065 ps  -> f_max 0.938 GHz
+Effective setup in circuit    : 25.9 ps   (clock buffer clk->clki 219.4 ps; limiting case worstc1 b1->s3)
+T_min strict (10/90 % rails)  : 1067 ps  -> f_max 0.937 GHz
+f_max formula 1/(tpd+tsu+th)  : 1.101 GHz  (t_hold->0: 1.107 GHz)
+Transistors CLA4 / CLA4_REG   : 198 / 430
+Power rand_1g    : VDD 2.693 mW + clk 5.0 uW + in 6.05 uW = 2.704 mW | E/cycle 2.704 pJ | PDP 2.372 pJ
+Power rand_fmax  : VDD 2.521 mW + clk 4.6 uW + in 5.68 uW = 2.531 mW | E/cycle 2.702 pJ | PDP 2.221 pJ
+Power worst_1g   : VDD 1.784 mW + clk 4.9 uW + in 1.40 uW = 1.791 mW | E/cycle 1.791 pJ | PDP 1.571 pJ
+Power worst_fmax : VDD 1.633 mW + clk 4.6 uW + in 1.31 uW = 1.638 mW | E/cycle 1.749 pJ | PDP 1.437 pJ
+Static (leakage) power        : 27.01 nW

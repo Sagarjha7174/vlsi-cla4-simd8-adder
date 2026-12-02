@@ -1,0 +1,95 @@
+
+Subcircuit summary:
+Circuit 1: INV                             |Circuit 2: INV                             
+-------------------------------------------|-------------------------------------------
+nfet (1)                                   |nfet (1)                                   
+pfet (1)                                   |pfet (1)                                   
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: INV                             |Circuit 2: INV                             
+-------------------------------------------|-------------------------------------------
+Y                                          |y                                          
+A                                          |a                                          
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes INV and INV are equivalent.
+
+Subcircuit summary:
+Circuit 1: NOR2                            |Circuit 2: NOR2                            
+-------------------------------------------|-------------------------------------------
+nfet (2)                                   |nfet (2)                                   
+pfet (2)                                   |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NOR2                            |Circuit 2: NOR2                            
+-------------------------------------------|-------------------------------------------
+gnd                                        |gnd                                        
+B                                          |b                                          
+A                                          |a                                          
+vdd                                        |vdd                                        
+Y                                          |y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes NOR2 and NOR2 are equivalent.
+
+Subcircuit summary:
+Circuit 1: NAND2                           |Circuit 2: NAND2                           
+-------------------------------------------|-------------------------------------------
+nfet (2)                                   |nfet (2)                                   
+pfet (2)                                   |pfet (2)                                   
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NAND2                           |Circuit 2: NAND2                           
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+Y                                          |y                                          
+gnd                                        |gnd                                        
+A                                          |a                                          
+B                                          |b                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes NAND2 and NAND2 are equivalent.
+
+Class CGATE (0):  Merged 2 parallel devices.
+Class CGATE (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: CGATE                           |Circuit 2: CGATE                           
+-------------------------------------------|-------------------------------------------
+INV (1)                                    |INV (1)                                    
+NOR2 (2->1)                                |NOR2 (2->1)                                
+NAND2 (2->1)                               |NAND2 (2->1)                               
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: CGATE                           |Circuit 2: CGATE                           
+-------------------------------------------|-------------------------------------------
+c4b                                        |c4b                                        
+cin1                                       |cin1                                       
+c4                                         |c4                                         
+cin1b                                      |cin1b                                      
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+M                                          |m                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes CGATE and CGATE are equivalent.
+
+Final result: Circuits match uniquely.
+.

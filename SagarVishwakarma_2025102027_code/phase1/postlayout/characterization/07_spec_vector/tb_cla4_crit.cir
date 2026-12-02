@@ -1,0 +1,147 @@
+
+* ============================================================
+* CLA4 CRITICAL PATH DELAY CHARACTERIZATION
+* Technology: TSMC 180nm
+* VDD = 1.8V
+*
+* Critical vector:
+* A = 1111
+* B = 0000
+* C0 : 0 -> 1
+* ============================================================
+
+.include "../../common.cir"
+.include "../../cells.cir"
+.include "../../pg4.cir"
+.include "../../carry4.cir"
+.include "../../sum4.cir"
+.include "../../cla4.cir"
+
+* ------------------------------------------------------------
+* INPUTS: A = 1111
+* ------------------------------------------------------------
+
+VA0 a0 0 {supply}
+VA1 a1 0 {supply}
+VA2 a2 0 {supply}
+VA3 a3 0 {supply}
+
+* Complement of A = 0000
+
+VA0B a0b 0 0
+VA1B a1b 0 0
+VA2B a2b 0 0
+VA3B a3b 0 0
+
+* ------------------------------------------------------------
+* INPUTS: B = 0000
+* ------------------------------------------------------------
+
+VB0 b0 0 0
+VB1 b1 0 0
+VB2 b2 0 0
+VB3 b3 0 0
+
+* Complement of B = 1111
+
+VB0B b0b 0 {supply}
+VB1B b1b 0 {supply}
+VB2B b2b 0 {supply}
+VB3B b3b 0 {supply}
+
+* ------------------------------------------------------------
+* CARRY INPUT
+* C0 rises from 0 to VDD
+* Rise time = 50ps
+* 50% crossing = 2.025ns
+* ------------------------------------------------------------
+
+VC0 c0 0 PWL(0 0
++ 2n 0
++ 2.05n {supply})
+
+* Complementary carry input
+
+VC0B c0b 0 PWL(0 {supply}
++ 2n {supply}
++ 2.05n 0)
+
+* ------------------------------------------------------------
+* CLA4 CORE
+* ------------------------------------------------------------
+
+XCORE a0 a1 a2 a3 a0b a1b a2b a3b
++ b0 b1 b2 b3 b0b b1b b2b b3b
++ c0 c0b
++ s0 s1 s2 s3 c4 c4b CLA4
+
+* ------------------------------------------------------------
+* SUM OUTPUT LOADS
+* Required inverter load: Wp=20, Wn=10
+* ------------------------------------------------------------
+
+XLD0 s0 ld0 INV wp=20 wn=10
+XLD1 s1 ld1 INV wp=20 wn=10
+XLD2 s2 ld2 INV wp=20 wn=10
+XLD3 s3 ld3 INV wp=20 wn=10
+
+* ------------------------------------------------------------
+* CAPTURE DFF INPUT LOADS
+* Clock is held LOW; only D-input loading is required.
+* ------------------------------------------------------------
+
+VCLK clk 0 0
+
+XFFS0 s0 clk sum0 sum0b DFF
+XFFS1 s1 clk sum1 sum1b DFF
+XFFS2 s2 clk sum2 sum2b DFF
+XFFS3 s3 clk sum3 sum3b DFF
+XFFCO c4 clk cout coutb DFF
+
+* ------------------------------------------------------------
+* TRANSIENT ANALYSIS
+* ------------------------------------------------------------
+
+.tran 0.2p 5n
+
+.control
+
+run
+
+echo ""
+echo "========== CLA4 CRITICAL PATH DELAY =========="
+echo "Input: A=1111, B=0000, C0=0 -> 1"
+echo ""
+
+* S0: HIGH -> LOW
+
+meas tran tpd_s0 TRIG v(c0) VAL=0.9 RISE=1
++ TARG v(s0) VAL=0.9 FALL=1
+
+* S1: HIGH -> LOW
+
+meas tran tpd_s1 TRIG v(c0) VAL=0.9 RISE=1
++ TARG v(s1) VAL=0.9 FALL=1
+
+* S2: HIGH -> LOW
+
+meas tran tpd_s2 TRIG v(c0) VAL=0.9 RISE=1
++ TARG v(s2) VAL=0.9 FALL=1
+
+* S3: HIGH -> LOW
+
+meas tran tpd_s3 TRIG v(c0) VAL=0.9 RISE=1
++ TARG v(s3) VAL=0.9 FALL=1
+
+* C4: LOW -> HIGH
+
+meas tran tpd_c4 TRIG v(c0) VAL=0.9 RISE=1
++ TARG v(c4) VAL=0.9 RISE=1
+
+echo ""
+echo "========== DELAY RESULTS =========="
+print tpd_s0 tpd_s1 tpd_s2 tpd_s3 tpd_c4
+
+.endc
+
+.end

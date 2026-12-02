@@ -1,0 +1,20 @@
+* NGSPICE file created from INV.ext - technology: scmos
+
+.global Vdd gnd 
+
+.subckt INV A Y vdd gnd
+M1000 Y A gnd gnd nfet w=0.36u l=0.18u
++  ad=0.1944p pd=1.8u as=0.1944p ps=1.8u
+M1001 Y A vdd vdd pfet w=0.72u l=0.18u
++  ad=0.3888p pd=2.52u as=0.3888p ps=2.52u
+C0 gnd Y 0.07fF
+C1 vdd A 0.06fF
+C2 gnd A 0.02fF
+C3 vdd Y 0.02fF
+C4 A Y 0.07fF
+C5 gnd gnd 0.09fF
+C6 Y gnd 0.14fF
+C7 A gnd 0.30fF
+C8 vdd gnd 0.64fF
+.ends
+
